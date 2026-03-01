@@ -1,56 +1,38 @@
-# syntax=docker/dockerfile:experimental
+# syntax=docker/dockerfile:1
 
-# Run as
+# Vootaa chainweb-node packaging image.
 #
-# --ulimit nofile=64000:64000
+# Prerequisites (run once from Code/chainweb-node):
+#   docker buildx build --target=chainweb-node -t vootaa/chainweb-node:local .
+#
+# Then build this image from Code/chainweb-node-docker:
+#   docker buildx build -t vootaa/chainweb-node-docker:local .
+#
+# Or, with an explicit base image:
+#   docker buildx build \
+#     --build-arg CHAINWEB_NODE_IMAGE=vootaa/chainweb-node:local \
+#     -t vootaa/chainweb-node-docker:local .
 
-# BUILD PARAMTERS
-ARG UBUNTUVER=22.04
+# --- Base: the compiled chainweb-node image (built from Code/chainweb-node) ---
+ARG CHAINWEB_NODE_IMAGE=vootaa/chainweb-node:local
+FROM ${CHAINWEB_NODE_IMAGE}
 
-FROM ubuntu:${UBUNTUVER}
-
-ARG REVISION=d7aee70
-ARG GHCVER=9.8.2
-ARG UBUNTUVER
-ARG STRIP=1
-
-LABEL revision="$REVISION"
-LABEL ghc="$GHCVER"
-LABEL ubuntu="$UBUNTUVER"
-
-# install prerequisites
-RUN apt-get update \
-    && apt-get install -y curl xxd openssl binutils libtbb2 libgflags2.2 libsnappy1v5 locales libmpfr6 \
-    && rm -rf /var/lib/apt/lists/* \
-    && locale-gen en_US.UTF-8 \
-    && update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
-
-ENV LANG=en_US.UTF-8
-
-# Install chainweb applications
 WORKDIR /chainweb
-RUN curl -Ls "https://kadena-cabal-cache.s3.amazonaws.com/chainweb-node/chainweb.true.${GHCVER}.ubuntu-${UBUNTUVER}.${REVISION}.tar.gz" \
-    | tar -xzC "/" \
-        chainweb/chainweb-node \
-        chainweb/LICENSE \
-        chainweb/README.md \
-        chainweb/CHANGELOG.md \
-    && { [ $STRIP -eq 1 ] && strip chainweb-node ; }
 
-# Install scripts
+# Install scripts and Vootaa three-network configs
 COPY run-chainweb-node.sh .
 COPY initialize-db.sh .
-COPY chainweb.mainnet01.yaml .
-COPY chainweb.testnet04.yaml .
-COPY chainweb.development.yaml .
+COPY chainweb.mono.yaml .
+COPY chainweb.triad.yaml .
+COPY chainweb.icosa.yaml .
 COPY check-health.sh .
 RUN chmod 755 run-chainweb-node.sh initialize-db.sh check-health.sh
 
 # Create Database directories
 RUN mkdir -p /data/chainweb-db \
-    mkdir -p /root/.local/share/chainweb-node/mainnet01/ \
-    mkdir -p /root/.local/share/chainweb-node/testnet04/ \
-    mkdir -p /root/.local/share/chainweb-node/development/
+    && mkdir -p /root/.local/share/chainweb-node/mono/ \
+    && mkdir -p /root/.local/share/chainweb-node/triad/ \
+    && mkdir -p /root/.local/share/chainweb-node/icosa/
 
 # Command
 STOPSIGNAL SIGTERM

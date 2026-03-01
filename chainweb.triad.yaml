@@ -1,3 +1,5 @@
+# Vootaa triad network configuration (3-chain)
+# chainwebVersion: triad
 databaseDirectory: /data/chainweb-db
 resetChainDatabases: false
 chainweb:
@@ -6,7 +8,7 @@ chainweb:
     mining: 2
     global: 200.0
     putPeer: 21
-  chainwebVersion: development
+  chainwebVersion: triad
   mining:
     coordination:
       enabled: false
@@ -67,7 +69,7 @@ logging:
     scope: []
     exception_limit: 10
     policy: discard
-  clusterId: docker-node
+  clusterId: vootaa-triad-node
   amberdataBackend:
     enabled: false
   filter:

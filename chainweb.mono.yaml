@@ -1,3 +1,5 @@
+# Vootaa mono network configuration (1-chain)
+# chainwebVersion: mono
 databaseDirectory: /data/chainweb-db
 resetChainDatabases: false
 chainweb:
@@ -6,7 +8,7 @@ chainweb:
     mining: 2
     global: 200.0
     putPeer: 21
-  chainwebVersion: testnet04
+  chainwebVersion: mono
   mining:
     coordination:
       enabled: false
@@ -23,7 +25,7 @@ chainweb:
       interface: '*'
       certificateChain: null
       hostaddress:
-        hostname: "0.0.0.0"
+        hostname: localhost
         port: 443
       keyFile: null
     maxPeerCount: 100
@@ -31,6 +33,7 @@ chainweb:
     ignoreBootstrapNodes: false
     maxSessionCount: 6
     sessionTimeout: 300
+    peers: []
   transactionIndex:
     enabled: true
     configuration: {}
@@ -66,7 +69,7 @@ logging:
     scope: []
     exception_limit: 10
     policy: discard
-  clusterId: docker-node
+  clusterId: vootaa-mono-node
   amberdataBackend:
     enabled: false
   filter:

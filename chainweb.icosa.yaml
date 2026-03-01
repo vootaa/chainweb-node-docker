@@ -1,3 +1,5 @@
+# Vootaa icosa network configuration (20-chain)
+# chainwebVersion: icosa
 databaseDirectory: /data/chainweb-db
 resetChainDatabases: false
 chainweb:
@@ -6,7 +8,7 @@ chainweb:
     mining: 2
     global: 200.0
     putPeer: 30
-  chainwebVersion: mainnet01
+  chainwebVersion: icosa
   mining:
     coordination:
       enabled: false
@@ -23,7 +25,7 @@ chainweb:
       interface: '*'
       certificateChain: null
       hostaddress:
-        hostname: "0.0.0.0"
+        hostname: localhost
         port: 443
       keyFile: null
     maxPeerCount: 1000
@@ -31,6 +33,7 @@ chainweb:
     ignoreBootstrapNodes: false
     maxSessionCount: 8
     sessionTimeout: 300
+    peers: []
   transactionIndex:
     enabled: true
     configuration: {}
@@ -66,7 +69,7 @@ logging:
     scope: []
     exception_limit: 10
     policy: discard
-  clusterId: docker-node
+  clusterId: vootaa-icosa-node
   amberdataBackend:
     enabled: false
   filter:
